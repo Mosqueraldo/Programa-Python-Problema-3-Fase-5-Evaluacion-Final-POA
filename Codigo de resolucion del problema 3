@@ -1,0 +1,40 @@
+def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
+    """
+    Determina la cantidad exacta a pedir según el stock actual y el mínimo requerido.
+    """
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    return 0
+
+
+def generar_reporte_reabastecimiento(inventario: list) -> None:
+    """
+    Recorre la matriz de inventario y muestra el nombre de cada artículo
+    junto con la cantidad exacta que debe solicitarse.
+    """
+    print("=== REPORTE DE REABASTECIMIENTO DE INVENTARIO ===")
+    print("-" * 52)
+    for fila in inventario:
+        _codigo, nombre_articulo, stock_actual, stock_minimo = fila
+        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
+        print(f"Artículo: {nombre_articulo:<22} | Cantidad a pedir: {cantidad_pedir}")
+    print("-" * 52)
+
+
+def main() -> None:
+    # Matriz con al menos 5 artículos:
+    # [Código del artículo, Nombre del artículo, Stock actual, Stock mínimo requerido]
+    inventario = [
+        ["ART-001", "Teclado Mecánico", 4, 10],
+        ["ART-002", "Mouse Inalámbrico", 15, 12],
+        ["ART-003", "Monitor 24 pulgadas", 3, 8],
+        ["ART-004", "Cable HDMI 2.0", 20, 20],
+        ["ART-005", "Memoria USB 64GB", 2, 15],
+        ["ART-006", "Base Refrigerante", 9, 6],
+    ]
+
+    generar_reporte_reabastecimiento(inventario)
+
+
+if __name__ == "__main__":
+    main()
