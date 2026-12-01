@@ -1,17 +1,13 @@
 def calcular_cantidad_a_pedir(stock_actual: int, stock_minimo: int) -> int:
-    """
-    Determina la cantidad exacta a pedir según el stock actual y el mínimo requerido.
-    """
+    
+    
     if stock_actual < stock_minimo:
         return stock_minimo - stock_actual
     return 0
 
 
 def generar_reporte_reabastecimiento(inventario: list) -> None:
-    """
-    Recorre la matriz de inventario y muestra el nombre de cada artículo
-    junto con la cantidad exacta que debe solicitarse.
-    """
+    
     print("=== REPORTE DE REABASTECIMIENTO DE INVENTARIO ===")
     print("-" * 52)
     for fila in inventario:
